@@ -1,2 +1,5 @@
-// Load the .env file so the tests can reach the database (needs Node 20.12 or newer)
-process.loadEnvFile('.env');
+import fs from 'fs';
+// Load .env if it exists. In CI, the variables come from the workflow instead. 
+if (fs.existsSync('.env')) {
+    process.loadEnvFile('.env');
+} 
